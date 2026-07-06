@@ -1,0 +1,704 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIRM — PUBG 公会招募</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: #0a0a0f;
+  color: #e8e8e8;
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+a { text-decoration: none; color: inherit; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0a0a0f; }
+::-webkit-scrollbar-thumb { background: #f7931e; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #d47a14; }
+
+/* ───── Navigation ───── */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 16px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(10,10,15,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(247,147,30,0.15);
+  transition: all 0.3s;
+}
+.navbar.scrolled {
+  background: rgba(10,10,15,0.95);
+  border-bottom-color: rgba(247,147,30,0.3);
+}
+.nav-logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px; font-weight: 900;
+  color: #f7931e; letter-spacing: 4px;
+  text-transform: uppercase;
+}
+.nav-logo span { color: #fff; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-size: 14px; font-weight: 400; color: #aaa;
+  letter-spacing: 1px; text-transform: uppercase;
+  transition: color 0.3s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 2px; background: #f7931e; transition: width 0.3s;
+}
+.nav-links a:hover { color: #f7931e; }
+.nav-links a:hover::after { width: 100%; }
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; background: none; border: none;
+}
+.hamburger span { width: 28px; height: 2px; background: #f7931e; transition: all 0.3s; }
+
+/* ───── Hero ───── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 40%, #0f0f1a 100%);
+}
+.hero::before {
+  content: ''; position: absolute;
+  top: -50%; left: -50%; width: 200%; height: 200%;
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(247,147,30,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 50%, rgba(247,147,30,0.04) 0%, transparent 50%);
+  animation: heroGlow 8s ease-in-out infinite alternate;
+}
+@keyframes heroGlow {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(2%, 1%) rotate(2deg); }
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f7931e' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+.hero-content { position: relative; z-index: 2; text-align: center; padding: 0 24px; max-width: 900px; }
+.hero-badge {
+  display: inline-block; padding: 6px 20px;
+  border: 1px solid rgba(247,147,30,0.4); border-radius: 4px;
+  font-family: 'Orbitron', sans-serif; font-size: 11px;
+  letter-spacing: 3px; color: #f7931e; text-transform: uppercase;
+  margin-bottom: 24px; background: rgba(247,147,30,0.06);
+}
+.hero-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(48px, 10vw, 120px); font-weight: 900;
+  letter-spacing: 12px; text-transform: uppercase; line-height: 1;
+  color: #fff; margin-bottom: 8px;
+  text-shadow: 0 0 40px rgba(247,147,30,0.15);
+}
+.hero-title .accent { color: #f7931e; }
+.hero-subtitle {
+  font-size: clamp(16px, 2.5vw, 28px); font-weight: 300;
+  color: #999; letter-spacing: 6px; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.hero-divider { width: 80px; height: 2px; background: #f7931e; margin: 24px auto; }
+.hero-desc {
+  font-size: clamp(14px, 1.4vw, 18px); color: #aaa;
+  max-width: 600px; margin: 0 auto 40px; font-weight: 300;
+}
+.hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 36px;
+  font-family: 'Orbitron', sans-serif; font-size: 13px;
+  letter-spacing: 2px; text-transform: uppercase;
+  border: none; cursor: pointer; transition: all 0.3s; font-weight: 700;
+}
+.btn-primary { background: #f7931e; color: #0a0a0f; }
+.btn-primary:hover {
+  background: #d47a14; transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(247,147,30,0.25);
+}
+.btn-outline { background: transparent; color: #f7931e; border: 1px solid #f7931e; }
+.btn-outline:hover { background: rgba(247,147,30,0.1); transform: translateY(-2px); }
+.hero-scroll {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: #666; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+@keyframes scrollBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+.hero-scroll .arrow { width: 1px; height: 30px; background: #f7931e; opacity: 0.5; }
+
+/* ───── Section common ───── */
+section { padding: 100px 48px; position: relative; }
+.section-tag {
+  font-family: 'Orbitron', sans-serif; font-size: 11px;
+  letter-spacing: 3px; color: #f7931e; text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(28px, 4vw, 48px); font-weight: 900;
+  text-transform: uppercase; letter-spacing: 4px;
+  color: #fff; margin-bottom: 16px;
+}
+.section-title .accent { color: #f7931e; }
+.section-desc { color: #999; max-width: 680px; font-size: 15px; font-weight: 300; }
+.container { max-width: 1200px; margin: 0 auto; }
+.text-center { text-align: center; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+/* ───── About PUBG ───── */
+.about-game { background: linear-gradient(180deg, #0a0a0f 0%, #0f0f1a 100%); }
+.about-game-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+  align-items: center; margin-top: 48px;
+}
+.about-game-visual {
+  position: relative; border-radius: 8px; overflow: hidden;
+  aspect-ratio: 16/9;
+  background: linear-gradient(135deg, #1a1a2e 0%, #2a1a0e 100%);
+  border: 1px solid rgba(247,147,30,0.15);
+  display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px;
+}
+.about-game-visual svg { width: 64px; height: 64px; opacity: 0.4; }
+.about-game-visual span {
+  font-family: 'Orbitron', sans-serif; font-size: 12px;
+  letter-spacing: 2px; color: #f7931e; opacity: 0.6;
+}
+.about-game-text h3 {
+  font-family: 'Orbitron', sans-serif; font-size: 18px; font-weight: 700;
+  color: #f7931e; letter-spacing: 2px; margin-bottom: 16px;
+}
+.about-game-text p { color: #aaa; font-size: 15px; font-weight: 300; margin-bottom: 16px; }
+.about-game-text .highlight { color: #f7931e; font-weight: 700; }
+.game-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+.game-stat {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 6px; padding: 16px; text-align: center;
+}
+.game-stat .num { font-family: 'Orbitron', sans-serif; font-size: 28px; font-weight: 900; color: #f7931e; }
+.game-stat .label { font-size: 12px; color: #888; letter-spacing: 1px; text-transform: uppercase; }
+
+/* ───── About FIRM ───── */
+.about-firm { background: linear-gradient(180deg, #0f0f1a 0%, #0a0a0f 100%); }
+.about-firm-grid {
+  display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 64px;
+  align-items: center; margin-top: 48px;
+}
+.about-firm-text .lead {
+  font-size: 20px; font-weight: 400; color: #ddd;
+  margin-bottom: 20px; line-height: 1.8;
+}
+.about-firm-text p { color: #aaa; font-size: 15px; font-weight: 300; margin-bottom: 14px; }
+.firm-motto {
+  margin: 28px 0; padding: 20px 28px;
+  border-left: 3px solid #f7931e;
+  background: rgba(247,147,30,0.04); border-radius: 0 6px 6px 0;
+}
+.firm-motto blockquote {
+  font-family: 'Orbitron', sans-serif; font-size: 16px;
+  letter-spacing: 2px; color: #f7931e; text-transform: uppercase;
+}
+.firm-motto cite {
+  display: block; margin-top: 8px; font-size: 12px;
+  color: #888; font-style: normal; letter-spacing: 1px;
+}
+.firm-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.firm-visual-item {
+  aspect-ratio: 1; border-radius: 6px;
+  background: linear-gradient(135deg, #1a1a2e, #2a1a0e);
+  border: 1px solid rgba(247,147,30,0.1);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 8px;
+  font-family: 'Orbitron', sans-serif; font-size: 11px;
+  color: #f7931e; letter-spacing: 2px; text-transform: uppercase;
+}
+.firm-visual-item svg { width: 36px; height: 36px; opacity: 0.5; }
+.firm-visual-item.tall { grid-row: span 2; }
+
+/* ───── Guild Stats ───── */
+.guild-stats { background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%); }
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px;
+}
+.stat-card {
+  background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px; padding: 36px 24px; text-align: center; transition: all 0.3s;
+}
+.stat-card:hover {
+  border-color: rgba(247,147,30,0.3); transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(247,147,30,0.08);
+}
+.stat-card .value {
+  font-family: 'Orbitron', sans-serif; font-size: 36px; font-weight: 900;
+  color: #f7931e; letter-spacing: 2px;
+}
+.stat-card .label {
+  font-size: 13px; color: #888; letter-spacing: 1px;
+  text-transform: uppercase; margin-top: 4px;
+}
+
+/* ───── Members ───── */
+.members { background: linear-gradient(180deg, #0f0f1a 0%, #0a0a0f 100%); }
+.members-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px;
+}
+.member-card {
+  background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px; padding: 36px 24px; text-align: center;
+  transition: all 0.3s; position: relative; overflow: hidden;
+}
+.member-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, #f7931e, transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.member-card:hover::before { opacity: 1; }
+.member-card:hover {
+  border-color: rgba(247,147,30,0.2); transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(247,147,30,0.06);
+}
+.member-avatar {
+  width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 20px;
+  background: linear-gradient(135deg, #1a1a2e, #2a1a0e);
+  border: 2px solid rgba(247,147,30,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Orbitron', sans-serif; font-size: 32px; font-weight: 900; color: #f7931e;
+}
+.member-card .name {
+  font-family: 'Orbitron', sans-serif; font-size: 18px; font-weight: 700;
+  color: #fff; letter-spacing: 2px; margin-bottom: 4px;
+}
+.member-card .role {
+  font-size: 12px; color: #f7931e; letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 12px;
+}
+.member-card .desc { font-size: 13px; color: #999; font-weight: 300; line-height: 1.6; }
+.member-stats { display: flex; justify-content: center; gap: 16px; margin-top: 16px; }
+.member-stats .ms-value {
+  font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 700; color: #f7931e;
+}
+.member-stats .ms-label {
+  font-size: 10px; color: #666; text-transform: uppercase; letter-spacing: 1px;
+}
+.member-badge {
+  display: inline-block; padding: 3px 12px; border-radius: 3px;
+  font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  background: rgba(247,147,30,0.15); color: #f7931e; margin-bottom: 12px;
+}
+
+/* ───── Recruitment ───── */
+.recruitment {
+  background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
+  position: relative; overflow: hidden;
+}
+.recruitment::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(247,147,30,0.05) 0%, transparent 60%);
+}
+.recruit-content { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+.recruit-requirements {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0;
+}
+.req-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 16px; background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06); border-radius: 6px;
+}
+.req-item .check { color: #f7931e; font-size: 18px; flex-shrink: 0; }
+.req-item .text { font-size: 14px; color: #bbb; }
+.req-item .text strong { color: #f7931e; }
+.recruit-contact {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 32px;
+}
+.contact-card {
+  padding: 20px 28px; background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 6px;
+  text-align: center; transition: all 0.3s;
+}
+.contact-card:hover { border-color: rgba(247,147,30,0.3); background: rgba(247,147,30,0.04); }
+.contact-card .platform {
+  font-family: 'Orbitron', sans-serif; font-size: 12px;
+  color: #f7931e; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px;
+}
+.contact-card .handle { font-size: 14px; color: #ddd; }
+
+/* ───── Footer ───── */
+footer {
+  background: #050508; padding: 48px;
+  border-top: 1px solid rgba(255,255,255,0.04); text-align: center;
+}
+.footer-logo {
+  font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 900;
+  color: #f7931e; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 12px;
+}
+.footer-logo span { color: #fff; }
+footer p { font-size: 13px; color: #555; font-weight: 300; }
+.footer-links {
+  display: flex; justify-content: center; gap: 24px; margin: 16px 0; list-style: none;
+}
+.footer-links a {
+  font-size: 12px; color: #777; letter-spacing: 1px;
+  text-transform: uppercase; transition: color 0.3s;
+}
+.footer-links a:hover { color: #f7931e; }
+
+/* ───── Animations ───── */
+.fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s, transform 0.8s; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+.fade-in-delay-1 { transition-delay: 0.1s; }
+.fade-in-delay-2 { transition-delay: 0.2s; }
+.fade-in-delay-3 { transition-delay: 0.3s; }
+
+/* ───── Responsive ───── */
+@media (max-width: 968px) {
+  section { padding: 80px 24px; }
+  .about-game-grid, .about-firm-grid { grid-template-columns: 1fr; gap: 40px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .members-grid { grid-template-columns: 1fr; max-width: 400px; margin: 48px auto 0; }
+}
+@media (max-width: 640px) {
+  .navbar { padding: 14px 20px; }
+  .nav-links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; background: rgba(10,10,15,0.98);
+    padding: 20px; border-bottom: 1px solid rgba(247,147,30,0.15); gap: 16px;
+  }
+  .nav-links.open { display: flex; }
+  .hamburger { display: flex; }
+  section { padding: 60px 20px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .recruit-requirements { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; align-items: center; }
+  .game-stats { grid-template-columns: 1fr; }
+  footer { padding: 32px 20px; }
+  .footer-links { flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo"><span>F</span>IR<span>M</span></div>
+  <button class="hamburger" id="hamburger" aria-label="菜单">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about-game">游戏介绍</a></li>
+    <li><a href="#about-firm">关于公会</a></li>
+    <li><a href="#stats">公会数据</a></li>
+    <li><a href="#members">主战成员</a></li>
+    <li><a href="#recruit">加入我们</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">PUBG 韩国服务器</div>
+    <h1 class="hero-title"><span class="accent">F</span>IR<span class="accent">M</span></h1>
+    <p class="hero-subtitle">坚定 · 信赖 · 胜利</p>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">
+      立足韩国 PUBG 服务器的精英战队。铁一般的纪律，火一般的斗志。<br>
+      寻找真正的战士，一起冲击更高荣誉。
+    </p>
+    <div class="hero-actions">
+      <a href="#recruit" class="btn btn-primary">立即加入 ▶</a>
+      <a href="#about-firm" class="btn btn-outline">了解更多</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>向下滚动</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- ===== ABOUT PUBG ===== -->
+<section class="about-game" id="about-game">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-tag">The Game</div>
+      <h2 class="section-title">关于 <span class="accent">PUBG</span></h2>
+      <p class="section-desc mx-auto">
+        PUBG（PlayerUnknown's Battlegrounds）是韩国 KRAFTON 公司开发的
+        大逃杀类型射击游戏，全球累计销量超过 7500 万份。
+      </p>
+    </div>
+    <div class="about-game-grid">
+      <div class="about-game-visual">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f7931e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+        <span>PUBG · BATTLEGROUND</span>
+      </div>
+      <div class="about-game-text">
+        <h3>大逃杀的开拓者</h3>
+        <p>
+          每局比赛最多 100 名玩家空降到一座 8x8 公里的岛屿上，通过搜集武器、
+          装备和载具，在不断缩小的安全区内战斗至最后一人。
+          紧张刺激的战术博弈、真实的弹道系统和丰富的配件选择，
+          让每一场比赛都充满变数。
+        </p>
+        <p>
+          <span class="highlight">韩国服务器</span>是 PUBG 的发源地，
+          拥有全球最具竞技性的游戏环境和最高水平的玩家社群。
+          在这里，每一场对局都是对意识与枪法的极致考验。
+        </p>
+        <div class="game-stats">
+          <div class="game-stat"><div class="num">7500万+</div><div class="label">全球销量</div></div>
+          <div class="game-stat"><div class="num">4张</div><div class="label">经典地图</div></div>
+          <div class="game-stat"><div class="num">100</div><div class="label">每局人数</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT FIRM ===== -->
+<section class="about-firm" id="about-firm">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-tag">Our Clan</div>
+      <h2 class="section-title">关于 <span class="accent">FIRM</span></h2>
+      <p class="section-desc mx-auto">
+        以"铁"之名，以"坚"为魂 —— FIRM 是韩国 PUBG 服务器上一支追求卓越的战斗公会。
+      </p>
+    </div>
+    <div class="about-firm-grid">
+      <div class="about-firm-text">
+        <p class="lead">
+          FIRM 诞生于对竞技纯粹的热爱。我们不追求人数最多，
+          但我们追求每一位成员都是值得信赖的战友。
+        </p>
+        <p>
+          "FIRM" 取自英文中"坚定、稳固"之意。在瞬息万变的战场上，
+          只有铁一般的团队才能走到最后。我们注重战术配合、团队沟通和
+          每位成员的持续成长。
+        </p>
+        <p>
+          公会目前等级为 <strong style="color:#f7931e;">B 级</strong>，
+          正在稳步向上攀升。我们已建立起成熟的新人培训体系和
+          战术复盘机制，每周定期组织训练赛和排位冲分。
+        </p>
+        <div class="firm-motto">
+          <blockquote>"钢铁意志，铁血团队"</blockquote>
+          <cite>— FIRM 公会信条</cite>
+        </div>
+        <p>
+          无论你来自哪里，只要你认可团队高于个人、战术重于蛮干，
+          FIRM 就向你敞开大门。
+        </p>
+      </div>
+      <div class="firm-visual">
+        <div class="firm-visual-item tall">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f7931e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/>
+          </svg>
+          <span>B 级公会</span>
+        </div>
+        <div class="firm-visual-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f7931e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>3 名主战</span>
+        </div>
+        <div class="firm-visual-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f7931e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          <span>韩服征战</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GUILD STATS ===== -->
+<section class="guild-stats" id="stats">
+  <div class="container text-center">
+    <div class="section-tag">Statistics</div>
+    <h2 class="section-title">公会 <span class="accent">数据</span></h2>
+    <p class="section-desc mx-auto">用数据说话 —— FIRM 的每一份荣誉都来自汗水和坚持。</p>
+    <div class="stats-grid">
+      <div class="stat-card fade-in">
+        <div class="value">B</div>
+        <div class="label">公会等级</div>
+      </div>
+      <div class="stat-card fade-in fade-in-delay-1">
+        <div class="value">3</div>
+        <div class="label">主战成员</div>
+      </div>
+      <div class="stat-card fade-in fade-in-delay-2">
+        <div class="value">12</div>
+        <div class="label">活跃成员</div>
+      </div>
+      <div class="stat-card fade-in fade-in-delay-3">
+        <div class="value">TOP 30%</div>
+        <div class="label">韩服排名</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MEMBERS ===== -->
+<section class="members" id="members">
+  <div class="container text-center">
+    <div class="section-tag">Main Squad</div>
+    <h2 class="section-title">主战 <span class="accent">成员</span></h2>
+    <p class="section-desc mx-auto">三位核心主战队员，构成了 FIRM 的中坚力量。</p>
+    <div class="members-grid">
+
+      <div class="member-card fade-in">
+        <div class="member-badge">队长</div>
+        <div class="member-avatar">OB</div>
+        <div class="name">OB</div>
+        <div class="role">突击手 / 队长</div>
+        <p class="desc">团队核心指挥，擅长正面突破与近战交火。拥有丰富的战术经验和冷静的战场判断力。</p>
+        <div class="member-stats">
+          <div><div class="ms-value">4.8</div><div class="ms-label">K/D</div></div>
+          <div><div class="ms-value">350+</div><div class="ms-label">胜场</div></div>
+          <div><div class="ms-value">突击</div><div class="ms-label">定位</div></div>
+        </div>
+      </div>
+
+      <div class="member-card fade-in fade-in-delay-1">
+        <div class="member-badge">主力</div>
+        <div class="member-avatar">Cat</div>
+        <div class="name">Cat</div>
+        <div class="role">自由人 / 狙击手</div>
+        <p class="desc">全队最稳定的远程火力点，精通栓动狙击。擅长在远距离压制敌人并为团队提供情报。</p>
+        <div class="member-stats">
+          <div><div class="ms-value">4.2</div><div class="ms-label">K/D</div></div>
+          <div><div class="ms-value">300+</div><div class="ms-label">胜场</div></div>
+          <div><div class="ms-value">狙击</div><div class="ms-label">定位</div></div>
+        </div>
+      </div>
+
+      <div class="member-card fade-in fade-in-delay-2">
+        <div class="member-badge">主力</div>
+        <div class="member-avatar">la</div>
+        <div class="name">la</div>
+        <div class="role">支援 / 战术位</div>
+        <p class="desc">团队的多面手，既能担任医疗支援也能灵活补位。对地图理解和战术走位有着独到的见解。</p>
+        <div class="member-stats">
+          <div><div class="ms-value">3.9</div><div class="ms-label">K/D</div></div>
+          <div><div class="ms-value">280+</div><div class="ms-label">胜场</div></div>
+          <div><div class="ms-value">支援</div><div class="ms-label">定位</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== RECRUITMENT ===== -->
+<section class="recruitment" id="recruit">
+  <div class="container text-center recruit-content">
+    <div class="section-tag">Join Us</div>
+    <h2 class="section-title">加入 <span class="accent">FIRM</span></h2>
+    <p class="section-desc mx-auto">寻找志同道合的战友，一起征战韩服，冲击更高段位。</p>
+    <div class="recruit-requirements">
+      <div class="req-item">
+        <div class="check">◆</div>
+        <div class="text"><strong>韩服账号</strong> — 主战韩服，熟悉韩国服务器环境</div>
+      </div>
+      <div class="req-item">
+        <div class="check">◆</div>
+        <div class="text"><strong>K/D 3.0+</strong> — 具备扎实的枪法和基础意识</div>
+      </div>
+      <div class="req-item">
+        <div class="check">◆</div>
+        <div class="text"><strong>团队至上</strong> — 服从指挥，善于沟通，乐于配合</div>
+      </div>
+      <div class="req-item">
+        <div class="check">◆</div>
+        <div class="text"><strong>稳定在线</strong> — 每周至少 15 小时游戏时间</div>
+      </div>
+    </div>
+    <p style="color:#999;font-size:14px;font-weight:300;">
+      如果你满足以上条件，并且认同"团队高于一切"的理念，请联系我们加入 FIRM 的大家庭！
+    </p>
+    <div class="recruit-contact">
+      <div class="contact-card">
+        <div class="platform">Discord</div>
+        <div class="handle">Firm_Guild_KR</div>
+      </div>
+      <div class="contact-card">
+        <div class="platform">KakaoTalk</div>
+        <div class="handle">@Firm_PUBG</div>
+      </div>
+      <div class="contact-card">
+        <div class="platform">游戏内</div>
+        <div class="handle">搜索 "Firm" 申请</div>
+      </div>
+    </div>
+    <div style="margin-top:32px;">
+      <a href="#hero" class="btn btn-primary">返回顶部 ▶</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo"><span>F</span>IR<span>M</span></div>
+  <ul class="footer-links">
+    <li><a href="#about-game">游戏介绍</a></li>
+    <li><a href="#about-firm">关于公会</a></li>
+    <li><a href="#stats">公会数据</a></li>
+    <li><a href="#members">主战成员</a></li>
+    <li><a href="#recruit">加入我们</a></li>
+  </ul>
+  <p>© 2026 FIRM PUBG Guild. 保留所有权利。</p>
+  <p style="margin-top:4px;font-size:11px;color:#444;">
+    PUBG 是 KRAFTON, Inc. 的注册商标。本网站与 KRAFTON 无从属关系。
+  </p>
+</footer>
+
+<script>
+(function() {
+  // 汉堡菜单
+  var ham = document.getElementById('hamburger');
+  var nav = document.getElementById('navLinks');
+  ham.addEventListener('click', function() { nav.classList.toggle('open'); });
+  nav.querySelectorAll('a').forEach(function(l) {
+    l.addEventListener('click', function() { nav.classList.remove('open'); });
+  });
+
+  // 导航栏滚动效果
+  var navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', function() {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // 滚动渐入动画
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in').forEach(function(el) { io.observe(el); });
+
+  // Hero 视差效果
+  var hero = document.getElementById('hero');
+  window.addEventListener('scroll', function() {
+    var s = window.scrollY;
+    if (s < window.innerHeight) hero.style.backgroundPositionY = s * 0.3 + 'px';
+  });
+})();
+</script>
+
+</body>
+</html>
